@@ -38,44 +38,68 @@
     </svg>
     <div>
       <h1>Joker Music</h1>
-      <div class="sub">أغانيك، كلماتها، وصوتها · النسخة 1.1</div>
+      <div class="sub">أغانيك، كلماتها، وصوتها · <span id="ver">أحدث نسخة</span></div>
     </div>
   </div>
 
   <div class="card">
-    <a class="btn" href="https://github.com/Joker20244/joker-music/releases/download/v1.1/3-6-joker-music-1.1.apk">نزّل النسخة 1.1</a>
-    <div class="meta">حجمها 20.2 ميجا · بتتثبت فوق النسخة القديمة من غير ما تمسح حاجة</div>
+    <a class="btn" href="https://github.com/Joker20244/joker-music/releases/latest/download/joker-music.apk">نزّل أحدث نسخة</a>
+    <div class="meta" id="meta">بيجيب آخر نسخة على طول، من غير ما تفتح حاجة تانية.</div>
   </div>
 
   <div class="card">
-    <h2>اللي جديد في 1.1</h2>
+    <h2>اللي جديد</h2>
     <ul>
-      <li>شكل جديد كحلي ودهبي مع الأيقونة الجديدة (تاج وفوقه موجات).</li>
-      <li>أربع تابات تحت: الرئيسية، المكتبة، الكلمات، حسابي.</li>
-      <li>شاشة تشغيل كاملة بالموجة الحقيقية للصوت، والمكتوب بيتحرك مع اللي بتسمعه.</li>
-      <li>دوس على أي كلمة أو سطر في الكلمات ينقلك للحظة بتاعتها.</li>
-      <li>الكلمات بتتخزن على التليفون، فبتشتغل من غير نت بعد أول مرة.</li>
-      <li>الشغل بيكمل والشاشة مقفولة، والتحكم في الإشعارات.</li>
-      <li>فصل الصوت فيه زرار إلغاء، وبيقول لك المساحة اللي محتاجها قبل ما يبدأ.</li>
+      <li>تعديل الكلمات بنفسك: تكتب أو تصلّح، والتطبيق يحفظها للأغنية نفسها، والمزامنة بتمشي على اللي كتبته.</li>
+      <li>استيراد ملف كلمات جاهز .lrc أو .txt، وبيحتفظ بالتوقيتات لو موجودة.</li>
+      <li>الأغنية تكمّل في الخلفية والشاشة مقفولة، والإشعار فيه تشغيل والسابق والتالي وشريط تقدّم.</li>
+      <li>تحديث من جوه التطبيق: «حسابي» ← «تحقق من التحديث»، ويقولك المساحة اللي محتاجها قبل ما ينزّل.</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>حاجات لازم تعرفها</h2>
     <ul>
+      <li>التثبيت محتاج مساحة حوالي ضعف حجم النسخة. لو المساحة مش كفاية، التطبيق بيقولك محتاج كام وفاضي عندك كام.</li>
+      <li>الكلمات بتيجي من مكتبات مجانية (LRCLIB و lyrics.ovh)، ولو ملقاش تقدر تكتبها بنفسك.</li>
       <li>فصل الصوت بياخد من ٤ لـ ٨ دقايق للأغنية، وأول مرة محتاج نت عشان ينزّل الموديل.</li>
-      <li>فصل ٤ مسارات (درامز، باص، غنا، باقي) <b>مش في النسخة دي</b>. التطبيق بيقرأ رام التليفون ويقول لك لو جهازك يقدر عليها، ولحد ما الموديلات تتأكد مش هنجيبه.</li>
       <li>كل حاجة بتتضاف من بره التليفون محتاجة موافقتك جوه التطبيق الأول.</li>
-      <li>اللي بيطلع من التليفون: كلمات من LRCLIB، موديل الفصل من Hugging Face، وسؤال جوكريست للذكاء الاصطناعي. مفيش تحليلات ولا تتبع.</li>
     </ul>
   </div>
 
   <div class="card">
     <h2>التحقق من الملف</h2>
-    <div class="dim">لو عايز تتأكد إن الملف وصل كامل، البصمة (SHA-256) بتاعته:</div>
-    <code>27be1d11e27c7ca6b9b350c2bf707bd45e5b9227049a75a6623ef45e4ac831bc</code>
-    <div class="dim" style="margin-top:10px">النسخة دي اتبنت واتوقعت بنفس مفتاح النسخة الأولى، عشان تتثبت فوقها على طول.</div>
+    <div class="dim">لو عايز تتأكد إن الملف وصل كامل، البصمة (SHA-256):</div>
+    <code id="hash">بتظهر هنا لما الصفحة تقرا آخر نسخة.</code>
+    <div class="dim" style="margin-top:10px">كل النسخ بتتوقيع بنفس المفتاح، فبتتثبت فوق بعضها على طول.</div>
   </div>
 </div>
+<script>
+(function () {
+  var api = 'https://api.github.com/repos/Joker20244/joker-music/releases/latest';
+  var months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  fetch(api, { headers: { 'Accept': 'application/vnd.github+json' } }).then(function (r) {
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    var tag = (d.tag_name || '').replace(/^v/i, '');
+    var asset = null;
+    (d.assets || []).forEach(function (a) { if (!asset && a.name === 'joker-music.apk') asset = a; });
+    if (!asset) (d.assets || []).forEach(function (a) { if (!asset && /\.apk$/i.test(a.name)) asset = a; });
+    var parts = [];
+    if (tag) document.getElementById('ver').textContent = 'النسخة ' + tag;
+    if (d.published_at) {
+      var dt = new Date(d.published_at);
+      parts.push('نُشرت في ' + dt.getDate() + ' ' + months[dt.getMonth()] + ' ' + dt.getFullYear());
+    }
+    if (asset && asset.size) parts.push('حجمها ' + (asset.size / 1048576).toFixed(1) + ' ميجا');
+    parts.push('بتتثبت فوق النسخة القديمة من غير ما تمسح حاجة');
+    document.getElementById('meta').textContent = parts.join(' · ');
+    if (asset && asset.digest) document.getElementById('hash').textContent = String(asset.digest).replace(/^sha256:/, '');
+  }).catch(function () {
+    document.getElementById('meta').textContent = 'الزرار بينزّل آخر نسخة على طول. لو البيانات مش ظاهرة، الصفحة مش قادرة تقرا جيت هب دلوقتي.';
+  });
+})();
+</script>
 </body>
 </html>
